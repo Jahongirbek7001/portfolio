@@ -28,8 +28,9 @@
 
 .skills_group {
     display: grid;
+    grid-template-columns: repeat(3, auto);
     align-items: flex-end;
-    row-gap: 1rem;
+    gap: 1rem 3rem;
 }
 
 .skills_data {
@@ -74,11 +75,33 @@
 
 /* For small devices */
 @media screen and (max-width: 350px) {
+    .skills_content {
+        padding: 1rem 0;
+    }
     .skills_box {
-        column-gap: 1.25rem;
+        column-gap: 1rem;
+    }
+
+    .skills_group {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 1rem;
+    }
+
+    .skills_group p {
+        font-size: 18px;
+    }
+    .skills_group span {
+        font-size: 14px;
     }
 
     .skills_name {
         font-size: var(--small-font-size);
     }
+
+    .bx-badge-check {
+        width: 30px;
+        height: 30px;
+    }
+
 }

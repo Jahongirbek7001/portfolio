@@ -1,5 +1,20 @@
 import React from "react";
 
+const dataSkill = [
+    { name: 'HTML', level: 'Intermediate' },
+    { name: 'CSS', level: 'Intermediate' },
+    { name: 'TailwindCss', level: 'Intermediate' },
+    { name: 'Bootstrap', level: 'Intermediate' },
+    { name: 'JavaScript', level: 'Intermediate' },
+    { name: 'TypeScript', level: 'Normal' },
+    { name: 'React', level: 'Intermediate' },
+    { name: 'NextJs', level: 'Intermediate' },
+    { name: 'GitHub', level: 'Normal' },
+    { name: 'PHP', level: 'Normal' },
+    { name: 'NodeJs', level: 'Normal' },
+    { name: 'SQL', level: 'Intermediate' }
+]
+
 const Frontend = () => {
     return (
         <>
@@ -8,115 +23,26 @@ const Frontend = () => {
 
                 <div className="skills_box">
                     <div className="skills_group">
-                        {/* HTML */}
-                        <div className="skills_data">
+                        {
+                            dataSkill.map((item, key) => (
+                                <div key={key} className=" skills_data">
+                                    <img src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" className="bx-badge-check" />
+                                    <div>
+                                        <p className=" name">{item.name}</p>
+                                        <span>{item.level}</span>
+                                    </div>
+                                </div>
+                            ))
+                        }
+                    </div>
+                    {/* <div className="skills_data">
                             <img width="40" height="30" className="bx-badge-check" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
 
                             <div>
                                 <h3 className="skills_name">HTML</h3>
                                 <span className="skills_level">Intermediate</span>
                             </div>
-                        </div>
-                        {/* Css */}
-                        <div className="skills_data">
-                            <img width="40" height="30" className="bx-badge-check" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
-
-                            <div>
-                                <h3 className="skills_name">CSS</h3>
-                                <span className="skills_level">Intermediate</span>
-                            </div>
-                        </div>
-
-                        {/* TailwindCss */}
-                        <div className="skills_data">
-                            <img width="40" height="30" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" className="bx-badge-check" />
-
-                            <div>
-                                <h3 className="skills_name">TailwindCss</h3>
-                                <span className="skills_level">Intermediate</span>
-                            </div>
-                        </div>
-                        {/* Bootstrap */}
-                        <div className="skills_data">
-                            <img width="40" height="30" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" className="bx-badge-check" />
-
-                            <div>
-                                <h3 className="skills_name">Bootstrap</h3>
-                                <span className="skills_level">Intermediate</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="skills_group">
-                        {/* JavaScript */}
-                        <div className="skills_data">
-                            <img width="40" height="30" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
-
-                            <div>
-                                <h3 className="skills_name">JavaScript</h3>
-                                <span className="skills_level">Intermediate</span>
-                            </div>
-                        </div>
-                        {/* TypeScript */}
-                        <div className="skills_data">
-                            <img width="40" height="30" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" className="bx-badge-check" />
-                            <div>
-                                <h3 className="skills_name">TypeScript</h3>
-                                <span className="skills_level">Basic</span>
-                            </div>
-                        </div>
-                        {/* React */}
-                        <div className="skills_data">
-                            <img width="40" height="30" className="bx-badge-check" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
-                            <div>
-                                <h3 className="skills_name">React</h3>
-                                <span className="skills_level">Intermediate</span>
-                            </div>
-                        </div>
-                        {/* NextJs */}
-                        <div className="skills_data">
-                            <img width="40" height="30" className="bx-badge-check" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
-                            <div>
-                                <h3 className="skills_name">NextJs</h3>
-                                <span className="skills_level">Basic</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="skills_group">
-                        {/* GitHub */}
-                        <div className="skills_data">
-                            <img width="40" height="30" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" className="bx-badge-check" />
-                            <div>
-                                <h3 className="skills_name">GitHub</h3>
-                                <span className="skills_level">Basic</span>
-                            </div>
-                        </div>
-                        {/* PHP */}
-                        <div className="skills_data">
-                            <img width="40" height="30" className="bx-badge-check" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
-                            <div>
-                                <h3 className="skills_name">PHP</h3>
-                                <span className="skills_level">Basic</span>
-                            </div>
-                        </div>
-                        {/* NodeJs */}
-                        <div className="skills_data">
-                            <img width="40" height="30" className="bx-badge-check" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
-                            <div>
-                                <h3 className="skills_name">NodeJs</h3>
-                                <span className="skills_level">Basic</span>
-                            </div>
-                        </div>
-                        {/* SQL */}
-                        <div className="skills_data">
-                            <img width="40" height="30" className="bx-badge-check" src="https://img.icons8.com/ios/50/guarantee--v1.png" alt="guarantee--v1" />
-                            <div>
-                                <h3 className="skills_name">SQL</h3>
-                                <span className="skills_level">Intermediate</span>
-                            </div>
-                        </div>
-                    </div>
+                        </div> */}
                 </div>
             </div>
         </>

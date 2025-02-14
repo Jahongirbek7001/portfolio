@@ -66,6 +66,10 @@
     font-size: var(--small-font-size);
 }
 
+.qualification_calender span {
+    margin: 0 5px;
+}
+
 .qualification_rounder {
     display: inline-block;
     width: 13px;
@@ -81,6 +85,10 @@
     background-color: var(--text-color);
     margin-left: 6px;
     margin-top: -7px;
+}
+
+.qualification-box {
+    text-align: center;
 }
 
 
@@ -115,5 +123,9 @@
   @media screen and (max-width: 350px) {
     .qualification_data {
         gap: 0.5rem;
+    }
+
+    .qualification_sections {
+        padding: 1rem;
     }
   }

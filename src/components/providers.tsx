@@ -2,8 +2,6 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { ThemeProvider } from "next-themes";
-import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 
 interface CommandMenuState {
@@ -25,16 +23,10 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-      <LazyMotion features={domAnimation} strict>
-        <MotionConfig reducedMotion="user">
-          <TooltipProvider>
-            <CommandMenuContext.Provider value={commandMenu}>
-              {children}
-              <Toaster position="bottom-center" />
-            </CommandMenuContext.Provider>
-          </TooltipProvider>
-        </MotionConfig>
-      </LazyMotion>
+      <CommandMenuContext.Provider value={commandMenu}>
+        {children}
+        <Toaster position="bottom-center" />
+      </CommandMenuContext.Provider>
     </ThemeProvider>
   );
 }

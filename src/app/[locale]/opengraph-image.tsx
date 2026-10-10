@@ -1,13 +1,13 @@
 import { ImageResponse } from "next/og";
-import { getDictionary } from "@/i18n/dictionary";
+import { getDictionaryFor } from "@/i18n/dictionary";
 import { profile } from "@/content/profile";
 
 export const alt = profile.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function OpengraphImage() {
-  const { dict } = await getDictionary();
+export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
+  const dict = await getDictionaryFor((await params).locale);
 
   return new ImageResponse(
     <div

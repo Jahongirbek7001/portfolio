@@ -20,3 +20,9 @@ export async function getDictionary(): Promise<{ locale: Locale; dict: Dictionar
   const locale = await getLocale();
   return { locale, dict: await loaders[locale]() };
 }
+
+/** For route handlers (e.g. OG images), where root params are not yet available. */
+export async function getDictionaryFor(value: string): Promise<Dictionary> {
+  if (!isLocale(value)) notFound();
+  return loaders[value]();
+}

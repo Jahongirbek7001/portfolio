@@ -71,13 +71,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
 
       <div className="container-page grid gap-20 py-24 md:grid-cols-12 md:py-32">
         <Section title={labels.problem}>
-          <p className="text-foreground/90 text-xl leading-relaxed text-pretty">{copy.problem}</p>
+          <p className="text-foreground/90 text-xl leading-relaxed">{copy.problem}</p>
         </Section>
 
         <Section title={labels.contributions}>
           <ul className="max-w-[62ch] space-y-5">
             {copy.contributions.map((item, index) => (
-              <li key={item} className="reveal text-foreground/85 grid grid-cols-[2.5rem_1fr] text-lg text-pretty">
+              <li key={item} className="reveal text-foreground/85 grid grid-cols-[2.5rem_1fr] text-lg">
                 <span className="text-primary pt-1 font-mono text-xs">{String(index + 1).padStart(2, "0")}</span>
                 <span>{item}</span>
               </li>
@@ -90,7 +90,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
             {copy.decisions.map((decision) => (
               <div key={decision.title} className="reveal bg-background p-6 md:p-8">
                 <h3 className="text-lg font-semibold tracking-tight">{decision.title}</h3>
-                <p className="text-muted-foreground mt-3 text-pretty">{decision.body}</p>
+                <p className="text-muted-foreground mt-3">{decision.body}</p>
               </div>
             ))}
           </div>
@@ -134,12 +134,12 @@ function FactStrip({
   return (
     <dl className="container-page border-border mt-10 grid gap-8 border-b pb-10 sm:grid-cols-2 lg:grid-cols-4">
       {facts.map((fact) => (
-        <div key={fact.term} className="reveal">
+        <div key={fact.term}>
           <dt className="text-kicker text-muted-foreground">{fact.term}</dt>
-          <dd className="mt-2 text-pretty">{fact.value}</dd>
+          <dd className="mt-2">{fact.value}</dd>
         </div>
       ))}
-      <div className="reveal">
+      <div>
         <dt className="text-kicker text-muted-foreground">{labels.links}</dt>
         <dd className="mt-2">
           {project.links.length > 0 ? (
@@ -160,7 +160,7 @@ function FactStrip({
           )}
         </dd>
       </div>
-      <div className="reveal sm:col-span-2 lg:col-span-4">
+      <div className="sm:col-span-2 lg:col-span-4">
         <dt className="text-kicker text-muted-foreground">{labels.stack}</dt>
         <dd className="mt-3 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
@@ -213,7 +213,12 @@ function Gallery({ title, shots, locale }: { title: string; shots: Shot[]; local
       ) : null}
 
       {phones.length > 0 ? (
-        <div className="md:container-page mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible lg:grid-cols-3">
+        <div
+          role="region"
+          aria-label={title}
+          tabIndex={0}
+          className="md:container-page focus-visible:ring-ring mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 outline-none focus-visible:ring-2 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible"
+        >
           {phones.map((shot) => (
             <PhoneFrame
               key={shot.src}

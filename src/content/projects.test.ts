@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { locales } from "@/i18n/config";
 import { getNextProject, getProject, projects } from "./projects";
+import { projectSlugs } from "./slugs";
 
 const localizedText = z.object({ en: z.string().min(1), uz: z.string().min(1) });
 
@@ -41,6 +42,10 @@ const project = z.object({
 describe("projects content", () => {
   it.each(projects.map((p) => [p.slug, p] as const))("%s matches the content schema", (_, value) => {
     expect(() => project.parse(value)).not.toThrow();
+  });
+
+  it("lists every slug for the proxy, in order", () => {
+    expect(projects.map((p) => p.slug)).toEqual([...projectSlugs]);
   });
 
   it("has unique slugs", () => {

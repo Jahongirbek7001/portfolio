@@ -1,34 +1,27 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import * as m from "motion/react-m";
-import { useMotionValue, useSpring } from "motion/react";
+import type { PointerEvent, ReactNode } from "react";
 
-const spring = { stiffness: 260, damping: 30, mass: 0.6 };
+const STRENGTH = 0.25;
 
-/** Pulls its child gently toward the pointer. Pointer-only; touch and keyboard are unaffected. */
-export function Magnetic({ children, strength = 0.25 }: { children: ReactNode; strength?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useSpring(useMotionValue(0), spring);
-  const y = useSpring(useMotionValue(0), spring);
+function pull(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== "mouse") return;
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  el.style.setProperty("--mx", `${((event.clientX - rect.left - rect.width / 2) * STRENGTH).toFixed(1)}px`);
+  el.style.setProperty("--my", `${((event.clientY - rect.top - rect.height / 2) * STRENGTH).toFixed(1)}px`);
+}
 
+function release(event: PointerEvent<HTMLDivElement>) {
+  event.currentTarget.style.removeProperty("--mx");
+  event.currentTarget.style.removeProperty("--my");
+}
+
+/** Pulls its child gently toward a mouse pointer. Touch and keyboard are unaffected. */
+export function Magnetic({ children }: { children: ReactNode }) {
   return (
-    <m.div
-      ref={ref}
-      className="inline-block"
-      style={{ x, y }}
-      onPointerMove={(event) => {
-        if (event.pointerType !== "mouse" || !ref.current) return;
-        const rect = ref.current.getBoundingClientRect();
-        x.set((event.clientX - rect.left - rect.width / 2) * strength);
-        y.set((event.clientY - rect.top - rect.height / 2) * strength);
-      }}
-      onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-    >
+    <div className="motion-magnetic inline-block" onPointerMove={pull} onPointerLeave={release}>
       {children}
-    </m.div>
+    </div>
   );
 }

@@ -37,8 +37,8 @@ export function ProjectRow({ project, index, locale, labels }: ProjectRowProps) 
             {project.name}
           </h3>
           <p className="mt-3 text-xl font-medium text-balance">{copy.tagline}</p>
-          <p className="text-muted-foreground mt-4 max-w-md text-[15px] leading-relaxed text-pretty">{copy.summary}</p>
-          <ul className="text-muted-foreground/80 mt-6 flex flex-wrap gap-y-1 font-mono text-xs">
+          <p className="text-muted-foreground mt-4 max-w-md text-[15px] leading-relaxed">{copy.summary}</p>
+          <ul className="text-muted-foreground mt-6 flex flex-wrap gap-y-1 font-mono text-xs">
             {project.stack.slice(0, 5).map((tech) => (
               <li key={tech} className="after:mx-2 after:content-['·'] last:after:content-none">
                 {tech}

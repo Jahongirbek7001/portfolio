@@ -49,9 +49,8 @@ export function SiteNav({ locale, otherLocale, labels }: SiteNavProps) {
         <Link
           href={`/${locale}`}
           className="hover:text-primary rounded-full px-3 py-1.5 font-mono text-xs font-medium tracking-tight transition-colors"
-          aria-label={labels.home}
         >
-          JX
+          JX<span className="sr-only"> — {labels.home}</span>
         </Link>
 
         <div
@@ -88,12 +87,12 @@ export function SiteNav({ locale, otherLocale, labels }: SiteNavProps) {
         <Link
           href={localizedPath(pathname, otherLocale)}
           hrefLang={otherLocale}
-          aria-label={labels.language}
           title={labels.language}
           className="text-muted-foreground hover:bg-secondary hover:text-foreground rounded-full px-2.5 py-1.5 font-mono text-xs transition-colors"
           scroll={false}
         >
           {labels.languageShort}
+          <span className="sr-only"> — {labels.language}</span>
         </Link>
 
         <ThemeToggle label={labels.theme} />

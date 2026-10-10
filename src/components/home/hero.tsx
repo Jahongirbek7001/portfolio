@@ -10,7 +10,7 @@ import { Accent } from "@/components/section-heading";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"] }) {
   return (
-    <section className="container-page flex min-h-[88svh] flex-col justify-end pt-28 md:min-h-svh pb-14 md:pb-20">
+    <section className="container-page flex min-h-[88svh] flex-col justify-end pt-28 pb-14 md:min-h-svh md:pb-20">
       <FadeUp>
         <p className="text-kicker text-muted-foreground">{dict.kicker}</p>
       </FadeUp>

@@ -24,7 +24,7 @@ export function Experience({ dict }: { dict: Dictionary["experience"] }) {
             <p className="text-muted-foreground font-mono text-xs">{item.period}</p>
             <h3 className="mt-3 text-xl font-semibold tracking-tight md:text-2xl">{item.role}</h3>
             <p className="text-primary mt-1">{item.org}</p>
-            <p className="text-muted-foreground mt-3 max-w-xl text-pretty">{item.body}</p>
+            <p className="text-muted-foreground mt-3 max-w-xl">{item.body}</p>
           </li>
         ))}
       </ol>

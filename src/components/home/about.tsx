@@ -17,7 +17,7 @@ export function About({ dict }: { dict: Dictionary["about"] }) {
       />
 
       <div className="mt-16 grid gap-12 md:grid-cols-12 md:gap-16">
-        <div className="reveal text-muted-foreground space-y-5 text-lg leading-relaxed text-pretty md:col-span-7">
+        <div className="reveal text-muted-foreground space-y-5 text-lg leading-relaxed md:col-span-7">
           {dict.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

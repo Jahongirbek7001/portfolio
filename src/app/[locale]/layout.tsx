@@ -62,7 +62,9 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {dict.nav.skip}
           </a>
           <SiteNav locale={locale} otherLocale={otherLocale} labels={dict.nav} />
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
           <SiteFooter dict={dict} />
           <CommandMenu
             locale={locale}

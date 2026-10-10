@@ -154,9 +154,11 @@
   }
 }
 
+/* Starts partly visible so the hero name paints (and counts as LCP) on the first frame. */
 @keyframes line-up {
   from {
-    transform: translateY(110%);
+    transform: translateY(45%);
+    opacity: 0.25;
   }
 }
 
@@ -164,6 +166,24 @@
   from {
     opacity: 0;
     transform: translateY(1rem);
+  }
+}
+
+/* Pointer-driven lean and pull, set by Tilt and Magnetic via custom properties. */
+.motion-tilt {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 400ms var(--ease-out-expo);
+}
+
+.motion-magnetic {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-tilt,
+  .motion-magnetic {
+    transform: none;
   }
 }
 
@@ -195,10 +215,11 @@
   }
 }
 
+/* Mostly movement, little fade: text stays readable (and contrast-safe) mid-reveal. */
 @keyframes reveal-up {
   from {
-    opacity: 0;
-    transform: translateY(1.5rem);
+    opacity: 0.6;
+    transform: translateY(2rem);
   }
 }
 

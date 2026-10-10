@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "title": "Jahongir Xannazarov — Frontend va Mobile muhandis",
+    "description": "Toshkentdagi Steppe Venture Builders’da frontend va mobil muhandis. Next.js, React, TypeScript va Expo bilan veb va mobil mahsulotlar yarataman."
+  },
+  "nav": {
+    "work": "Loyihalar",
+    "about": "Haqimda",
+    "experience": "Tajriba",
+    "contact": "Aloqa",
+    "home": "Bosh sahifa",
+    "search": "Qidiruv",
+    "openMenu": "Buyruqlar menyusini ochish",
+    "theme": "Mavzuni almashtirish",
+    "language": "English",
+    "languageShort": "EN",
+    "skip": "Asosiy qismga o‘tish"
+  },
+  "hero": {
+    "kicker": "Frontend va Mobile muhandis — Toshkent",
+    "taglineBefore": "Vebda ham, cho‘ntagingizda ham — tez va sokin interfeyslarni",
+    "taglineAccent": "yarataman",
+    "taglineAfter": "va ishga tushiraman.",
+    "status": "Yangi loyihalarga ochiqman",
+    "localTime": "Toshkent",
+    "viewWork": "Loyihalarni ko‘rish",
+    "getInTouch": "Bog‘lanish"
+  },
+  "work": {
+    "kicker": "Tanlangan ishlar",
+    "titleBefore": "Ishlab turgan",
+    "titleAccent": "mahsulotlar",
+    "titleAfter": "",
+    "intro": "Steppe Venture Builders’da qurishda qatnashgan beshta mahsulot — haqiqiy mijozlar foydalanadigan veb ilovalar, admin panellar va mobil ilovalar.",
+    "readCase": "Batafsil o‘qish",
+    "platform": {
+      "web": "Veb",
+      "mobile": "iOS va Android",
+      "web-mobile": "Veb + Mobil"
+    }
+  },
+  "about": {
+    "kicker": "Men haqimda",
+    "titleBefore": "Dizayner",
+    "titleAccent": "nigohli",
+    "titleAfter": "muhandis",
+    "paragraphs": [
+      "Men Jahongir — Toshkentdagi Steppe Venture Builders’da frontend va mobil muhandisman. 2025-yilda Toshkent davlat texnika universitetini Dasturiy injiniring yo‘nalishi bo‘yicha tamomlaganman.",
+      "2026-yil martidan beri beshta venchur mahsulot ustida ishladim: AI baholaydigan IELTS imtihonlari, jonli arab tili darslari, biznes-analitika uchun AI kopilot, sayohat marketpleysi va yosh tadbirkorlar maktabi. Boshidan oxirigacha ishlayman — vebda Next.js va React, mobilda Expo, hammasini ulash uchun esa Django va FastAPI.",
+      "Koddan oldin dizayner bo‘lib ishlaganman va bu hozir ham seziladi: odamlar his qiladigan, lekin kamdan-kam payqaydigan detallar men uchun muhim — halol ma’lumot, tez ekranlar va xalaqit bermaydigan interfeys."
+    ],
+    "portraitAlt": "Jahongir Xannazarov portreti",
+    "skillsTitle": "Asboblar",
+    "skillGroups": {
+      "web": "Veb",
+      "mobile": "Mobil",
+      "backend": "Backend va AI",
+      "tooling": "Vositalar"
+    },
+    "languagesTitle": "Tillar",
+    "languages": ["O‘zbek — ona tili", "Ingliz — B2"]
+  },
+  "experience": {
+    "kicker": "Tajriba",
+    "titleBefore": "Qayerda",
+    "titleAccent": "ishlaganman",
+    "titleAfter": "",
+    "items": [
+      {
+        "period": "2026-yil mart — hozir",
+        "role": "Frontend va Mobile muhandis",
+        "org": "Steppe Venture Builders",
+        "body": "Studiyaning venchur loyihalari — IELTSNeon, Maryam, Bridge AI, Manzeel va Bunyod uchun veb ilovalar, admin panellar va mobil ilovalar yarataman. Next.js, React va Expo, backend tomonda Django va FastAPI."
+      },
+      {
+        "period": "2023 — 2024",
+        "role": "Dizayner",
+        "org": "Vinetki.uz",
+        "body": "Raqamli vizitka platformasi uchun UI/UX: foydalanuvchi oqimlari, komponentlar va vizual tizim."
+      },
+      {
+        "period": "2021 — 2025",
+        "role": "Bakalavr, Dasturiy injiniring",
+        "org": "Toshkent davlat texnika universiteti",
+        "body": "Algoritmlar, ma’lumotlar bazalari va veb muhandisligi."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Aloqa",
+    "titleBefore": "Keling, birga",
+    "titleAccent": "nimadir",
+    "titleAfter": "quramiz.",
+    "body": "Mahsulot, vakansiya yoki g‘oyangiz bormi? Odatda bir kun ichida javob beraman.",
+    "copyEmail": "Emailni nusxalash",
+    "copied": "Email nusxalandi",
+    "copyFailed": "Nusxalab bo‘lmadi — manzil: xannazarovjahongir@gmail.com",
+    "downloadCv": "CV yuklab olish"
+  },
+  "caseStudy": {
+    "back": "Barcha loyihalar",
+    "role": "Rol",
+    "period": "Davr",
+    "platform": "Platforma",
+    "stack": "Texnologiyalar",
+    "links": "Havolalar",
+    "noPublicLink": "Yopiq beta — so‘rov bo‘yicha ko‘rsatiladi",
+    "problem": "Muammo",
+    "contributions": "Men nima qildim",
+    "decisions": "Asosiy qarorlar",
+    "gallery": "Ekranlar",
+    "next": "Keyingi loyiha"
+  },
+  "command": {
+    "placeholder": "Buyruq yozing yoki qidiring…",
+    "empty": "Hech narsa topilmadi.",
+    "navigation": "Navigatsiya",
+    "projects": "Loyihalar",
+    "actions": "Amallar",
+    "copyEmail": "Emailni nusxalash",
+    "downloadCv": "CV yuklab olish",
+    "toggleTheme": "Mavzuni almashtirish",
+    "switchLanguage": "Switch to English"
+  },
+  "footer": {
+    "built": "Next.js, Tailwind CSS va Motion bilan qurilgan",
+    "pressHint": "Navigatsiya uchun",
+    "toOpen": "ni bosing",
+    "backToTop": "Yuqoriga"
+  },
+  "notFound": {
+    "title": "Bu sahifa boshqa yo‘ldan ketib qoldi.",
+    "body": "Havola buzilgan yoki sahifa ko‘chirilgan bo‘lishi mumkin.",
+    "back": "Bosh sahifaga"
+  }
+}

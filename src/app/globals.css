@@ -154,11 +154,14 @@
   }
 }
 
-/* Starts partly visible so the hero name paints (and counts as LCP) on the first frame. */
+/*
+ * No clipping: the line paints at full size on the first frame, so LCP is not
+ * pushed back to the end of the animation as a growing clip would do.
+ */
 @keyframes line-up {
   from {
-    transform: translateY(45%);
-    opacity: 0.25;
+    transform: translateY(0.35em);
+    opacity: 0.15;
   }
 }
 
@@ -215,10 +218,9 @@
   }
 }
 
-/* Mostly movement, little fade: text stays readable (and contrast-safe) mid-reveal. */
+/* Movement only, no fade: text keeps full contrast at every point of the reveal. */
 @keyframes reveal-up {
   from {
-    opacity: 0.6;
     transform: translateY(2rem);
   }
 }

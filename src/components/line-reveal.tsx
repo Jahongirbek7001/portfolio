@@ -5,7 +5,7 @@ type Delayed = CSSProperties & { "--delay": string };
 
 const delay = (ms: number): Delayed => ({ "--delay": `${ms}ms` });
 
-/** Each line rises from behind a clip once on load. Pure CSS, so it never waits for hydration. */
+/** Each line rises into place once on load. Pure CSS, so it never waits for hydration. */
 export function LineReveal({
   lines,
   className,
@@ -18,7 +18,7 @@ export function LineReveal({
   return (
     <span className={className}>
       {lines.map((line, index) => (
-        <span key={line} className="block overflow-hidden pb-[0.08em]">
+        <span key={line} className="block pb-[0.08em]">
           <span className="intro-line block" style={delay(startMs + index * 80)}>
             {line}
           </span>

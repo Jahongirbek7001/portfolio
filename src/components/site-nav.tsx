@@ -75,13 +75,13 @@ export function SiteNav({ locale, otherLocale, labels }: SiteNavProps) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={labels.openMenu}
           className="text-muted-foreground hover:bg-secondary hover:text-foreground flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm transition-colors"
         >
           <Search className="size-3.5 sm:hidden" />
           <span className="hidden font-mono text-xs sm:inline">
             <ShortcutKey /> K
           </span>
+          <span className="sr-only">{labels.openMenu}</span>
         </button>
 
         <Link

@@ -152,7 +152,199 @@ const manzeelLogo: Shot = {
   alt: { en: "Manzeel logo — travel and booking platform", uz: "Manzeel logotipi — sayohat va bron platformasi" },
 };
 
+/** Store screenshots exported at 1284×2778, scaled to the 720px phone frame. */
+const tallPhone = (slug: string, name: string, en: string, uz: string): Shot => ({
+  src: `/work/${slug}/${name}.webp`,
+  width: 720,
+  height: 1558,
+  kind: "phone",
+  alt: { en, uz },
+});
+
+/** Captures at 360×780 CSS px, 2× density. */
+const capturedPhone = (slug: string, name: string, en: string, uz: string): Shot => ({
+  src: `/work/${slug}/${name}.webp`,
+  width: 720,
+  height: 1560,
+  kind: "phone",
+  alt: { en, uz },
+});
+
+const doctrProWeb = browser(
+  "doctr",
+  "web-pro",
+  "Doctr Pro landing with a live demo of the doctor app",
+  "Doctr Pro landing sahifasi va shifokor ilovasining jonli demosi",
+);
+const doctrOneWeb = browser(
+  "doctr",
+  "web-one",
+  "Doctr One landing: family medications in one app",
+  "Doctr One landing sahifasi: butun oila dorilari bitta ilovada",
+);
+const doctrScreens: Shot[] = [
+  tallPhone(
+    "doctr",
+    "screen-today",
+    "Doctr One today: adherence and dose schedule",
+    "Doctr One: bugungi qabul va dori jadvali",
+  ),
+  tallPhone("doctr", "screen-medications", "Doctr One medication list", "Doctr One dorilar ro‘yxati"),
+  tallPhone("doctr", "screen-sos", "Doctr One SOS alert to the family", "Doctr One: oilaga SOS xabari"),
+  tallPhone(
+    "doctr",
+    "screen-doctor",
+    "Doctr One: summaries from my doctor",
+    "Doctr One: shifokorimdan kelgan xulosalar",
+  ),
+];
+
+const doctrExpertScreens: Shot[] = [
+  capturedPhone(
+    "doctr-expert",
+    "screen-answer",
+    "DOCTR.EXPERT answer with world and Uzbekistan standards and cited sources",
+    "DOCTR.EXPERT javobi: jahon va O‘zbekiston standarti, manbalar bilan",
+  ),
+  capturedPhone(
+    "doctr-expert",
+    "screen-home",
+    "DOCTR.EXPERT web app: scenarios and new case",
+    "DOCTR.EXPERT veb ilovasi: ssenariylar va yangi holat",
+  ),
+];
+
+const contentorScreens: Shot[] = [
+  browser("contentor", "web-home", "Contentor AI landing page", "Contentor AI bosh sahifasi"),
+  browser(
+    "contentor",
+    "web-formats",
+    "Contentor AI video formats and credit prices",
+    "Contentor AI video turlari va kredit narxlari",
+  ),
+];
+
+const sokinScreens: Shot[] = [
+  capturedPhone(
+    "sokin",
+    "screen-home",
+    "Sokin home: attention score and screen time",
+    "Sokin bosh sahifa: diqqat balli va ekran vaqti",
+  ),
+  capturedPhone("sokin", "screen-summary", "Sokin daily summary", "Sokin kunlik xulosasi"),
+  capturedPhone("sokin", "screen-choose-mode", "Sokin: choosing a focus mode", "Sokin: fokus rejimini tanlash"),
+  capturedPhone("sokin", "screen-welcome", "Sokin welcome screen", "Sokin kirish ekrani"),
+];
+
+const tradebridgeScreens: Shot[] = [
+  browser("tradebridge", "web-dashboard", "TradeBridge buyer procurement dashboard", "TradeBridge xaridor dashboard’i"),
+  browser(
+    "tradebridge",
+    "web-deal-room",
+    "TradeBridge deal room with a nine-step settlement pipeline",
+    "TradeBridge deal room: to‘qqiz bosqichli bitim jarayoni",
+  ),
+  browser(
+    "tradebridge",
+    "web-offers",
+    "TradeBridge offer comparison and deal scoring",
+    "TradeBridge takliflarni solishtirish va baholash",
+  ),
+];
+
 export const projects: Project[] = [
+  {
+    slug: "doctr",
+    name: "Doctr",
+    year: "2026",
+    platform: "web-mobile",
+    brand: "#1f6b45",
+    stack: [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "Next.js 16",
+      "TanStack Query",
+      "Django",
+      "Celery",
+      "Gemini",
+      "Skia",
+      "StoreKit 2",
+      "Sentry",
+    ],
+    links: [
+      { label: "doctr.pro", href: "https://doctr.pro" },
+      { label: "doctr.one", href: "https://doctr.one" },
+      { label: "App Store", href: "https://apps.apple.com/us/app/doctr-one-pill-reminder/id6774884026" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.doctrone.app" },
+    ],
+    cover: [doctrProWeb, doctrScreens[0]],
+    gallery: [doctrProWeb, doctrOneWeb, ...doctrScreens],
+    copy: {
+      en: {
+        tagline: "An AI scribe for doctors and a medication companion for families.",
+        summary:
+          "Doctr Pro listens to the visit and drafts the medical record; Doctr One reminds patients to take their medicine, tracks vitals and alerts the family — two apps, a doctor cabinet, an admin panel and one API.",
+        role: "Core engineer across the mobile app, doctor cabinet, admin and API",
+        period: "Sep 2026 — present",
+        problem:
+          "Doctors in Uzbekistan spend a large part of every visit typing notes instead of looking at the patient, and patients — often elderly — forget doses at home. Doctr had to turn a spoken conversation into a signed record in Uzbek, Russian or English, deliver the doctor’s plan to the patient’s phone and keep the family in the loop, then pass App Store and Google Play review with subscriptions on board.",
+        contributions: [
+          "Visit recording with checkpoints: new audio is transcribed once and the draft is rebuilt while the doctor is still talking; after each checkpoint the AI asks about the parts of the record that are still empty.",
+          "Records written in the language of the conversation, and a patient summary built from the signed note in the patient’s own app language — shareable as a picture.",
+          "Doctr One patient app: medication cards with stock and low-stock alerts, a full-screen alarm that waits out a phone call, Take and Skip from a locked phone with offline sync, vitals with a blood-pressure diary and statistics.",
+          "Billing end to end: App Store subscriptions with StoreKit 2 and Server Notifications V2, card payments for recording minutes through Via with an SMS code, checked by webhook and every five minutes.",
+          "Doctor cabinet in Next.js: live visit panel, record template editor, patient pages with charts and missed doses, connected devices with remote sign-out; Uzbek documents ready to copy into DMED.",
+          "Admin panel: AI cost per visit in dollars and sums with a daily exchange-rate history, model prices refreshed from the public price list, finance journal, feature flags and named audit logs.",
+        ],
+        decisions: [
+          {
+            title: "Draft while the doctor is still talking",
+            body: "Instead of transcribing an hour of audio at the end, the recording is cut into checkpoints. Each one transcribes only the new audio and updates the draft, so the record is almost ready when the visit ends.",
+          },
+          {
+            title: "Charge only for what was delivered",
+            body: "Minutes are taken when the final draft is ready and never when it fails. Purchases are confirmed against the payment provider twice — by webhook and by a five-minute check — so a lost callback never loses a doctor’s money.",
+          },
+          {
+            title: "An alarm that respects real life",
+            body: "The medication alarm holds during a phone call and rings afterwards, and Take/Skip is saved before the alarm closes over a locked screen — then synced with retries when the phone is back online.",
+          },
+        ],
+      },
+      uz: {
+        tagline: "Shifokorlar uchun AI yozuvchi va oilalar uchun dori yordamchisi.",
+        summary:
+          "Doctr Pro qabul suhbatini tinglab, tibbiy hujjat qoralamasini yozadi; Doctr One bemorga dori ichishni eslatadi, hayotiy ko‘rsatkichlarni kuzatadi va oilani ogohlantiradi — ikki ilova, shifokor kabineti, admin panel va bitta API.",
+        role: "Mobil ilova, shifokor kabineti, admin va API bo‘yicha asosiy muhandis",
+        period: "2026-yil sentyabr — hozir",
+        problem:
+          "O‘zbekistonda shifokorlar qabul vaqtining katta qismini bemorga emas, klaviaturaga qarab o‘tkazadi, uydagi bemorlar — ko‘pincha keksalar — esa dorini unutadi. Doctr og‘zaki suhbatni o‘zbek, rus yoki ingliz tilida imzolangan hujjatga aylantirishi, shifokor rejasini bemor telefoniga yetkazishi, oilani xabardor qilishi va obunalar bilan App Store hamda Google Play tekshiruvidan o‘tishi kerak edi.",
+        contributions: [
+          "Checkpoint’li qabul yozuvi: yangi audio bir marta transkripsiya qilinadi va shifokor gapirib turgan paytda qoralama qayta quriladi; har bir checkpoint’dan keyin AI hujjatning bo‘sh qismlari haqida savol beradi.",
+          "Hujjat suhbat tilida yoziladi, bemor xulosasi esa imzolangan hujjatdan bemorning ilova tilida tuziladi — rasm sifatida ulashish mumkin.",
+          "Doctr One bemor ilovasi: zaxira va “tugayapti” ogohlantirishli dori kartalari, telefon qo‘ng‘irog‘i tugashini kutadigan to‘liq ekranli signal, qulflangan telefondan Ichdim/O‘tkazdim va oflayn sinxronlash, qon bosimi kundaligi va statistika.",
+          "To‘lovlar to‘liq: StoreKit 2 va Server Notifications V2 bilan App Store obunalari, Via orqali SMS kodli karta to‘lovi bilan yozuv daqiqalarini sotib olish — webhook va har 5 daqiqalik tekshiruv bilan.",
+          "Next.js’da shifokor kabineti: jonli qabul paneli, hujjat shabloni muharriri, grafik va o‘tkazib yuborilgan dozalar bilan bemor sahifasi, ulangan qurilmalar va masofadan chiqarish; o‘zbekcha hujjatni DMED’ga nusxalash.",
+          "Admin panel: har bir qabulning AI narxi dollar va so‘mda, kunlik kurs tarixi, ochiq narxlar ro‘yxatidan yangilanadigan model narxlari, moliya jurnali, feature flag’lar va ismli audit log.",
+        ],
+        decisions: [
+          {
+            title: "Shifokor gapirayotganda qoralama tayyor",
+            body: "Bir soatlik audioni oxirida transkripsiya qilish o‘rniga yozuv checkpoint’larga bo‘linadi. Har biri faqat yangi audioni o‘girib, qoralamani yangilaydi — qabul tugaganda hujjat deyarli tayyor bo‘ladi.",
+          },
+          {
+            title: "Faqat bajarilgan ish uchun to‘lov",
+            body: "Daqiqalar yakuniy qoralama tayyor bo‘lganda yechiladi, xato bo‘lsa — yechilmaydi. Xaridlar to‘lov provayderi bilan ikki marta tekshiriladi — webhook va 5 daqiqalik tekshiruv — shuning uchun yo‘qolgan callback shifokor pulini yo‘qotmaydi.",
+          },
+          {
+            title: "Hayotni hisobga oladigan signal",
+            body: "Dori signali telefon suhbati paytida kutib turadi va keyin chaladi; Ichdim/O‘tkazdim signal qulflangan ekranda yopilishidan oldin saqlanadi va internet qaytganda qayta urinib sinxronlanadi.",
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "maryam",
     name: "Maryam",
@@ -412,6 +604,180 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "doctr-expert",
+    name: "DOCTR.EXPERT",
+    year: "2026",
+    platform: "web-mobile",
+    brand: "#0f766e",
+    stack: [
+      "FastAPI",
+      "Python",
+      "aiogram 3",
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "Vertex AI",
+      "Gemini",
+      "Next.js",
+      "TypeScript",
+      "WeasyPrint",
+    ],
+    links: [{ label: "Telegram bot", href: "https://t.me/doctr_expert_bot" }],
+    cover: doctrExpertScreens,
+    gallery: doctrExpertScreens,
+    copy: {
+      en: {
+        tagline: "Evidence-based medicine in a doctor’s pocket.",
+        summary:
+          "A clinical decision support assistant for doctors — a Telegram bot and a web app that answer clinical questions from PubMed, Europe PMC, OpenFDA and other open sources, with every claim linked to its evidence.",
+        role: "Sole engineer — API, Telegram bot and web app (freelance)",
+        period: "Nov 2026 — present",
+        problem:
+          "Doctors in Central Asia rarely have time to search the literature during a shift, and general chatbots answer confidently without sources. DOCTR.EXPERT had to give a fast, cited answer in Uzbek or Russian, respect the national standard where it differs from the world one, and never send a patient’s identity to an outside AI.",
+        contributions: [
+          "Answer pipeline over open sources — PubMed, Europe PMC, OpenFDA, Semantic Scholar, NCBI Bookshelf and Crossref — with routing by complexity and per-task model chains editable from the admin panel.",
+          "Thirteen deterministic clinical calculators whose results join the answer as cited evidence, with physician-approved interpretation bands.",
+          "Uzbekistan regional standard as a cited, versioned item next to the world answer, deterministic Central Asia safety checks and an evaluation suite of trap cases.",
+          "Web app: threads with history and follow-up questions, scenario forms and live answer streams that resume after a dropped connection; installable as a PWA and covered by end-to-end tests.",
+          "A4 PDF artefacts — patient handouts and clinical forms — rendered with WeasyPrint and delivered as signed downloads in both the bot and the web app.",
+          "Four languages including Uzbek Cyrillic across the bot, web, PDFs and scenarios, with a one-tap translation of any answer.",
+        ],
+        decisions: [
+          {
+            title: "Patient data never leaves the server",
+            body: "A local anonymiser strips names, phones, addresses and other identifiers before anything reaches the language model. Only the cleaned question goes to Gemini, and only an anonymous English query goes to the sources.",
+          },
+          {
+            title: "Numbers come from code, not the model",
+            body: "Clinical scores are computed by deterministic calculators, doses in the answer are checked against the sources, and a claim without a source is removed rather than shown.",
+          },
+          {
+            title: "Streams that survive a bad connection",
+            body: "Answers stream over server-sent events with event ids. When a phone drops off, the web app reconnects and resumes after the last event instead of starting the answer again.",
+          },
+        ],
+      },
+      uz: {
+        tagline: "Shifokor cho‘ntagidagi dalillarga asoslangan tibbiyot.",
+        summary:
+          "Shifokorlar uchun klinik qarorlarni qo‘llab-quvvatlash yordamchisi — PubMed, Europe PMC, OpenFDA va boshqa ochiq manbalar asosida javob beradigan Telegram bot va veb ilova; har bir da’vo o‘z manbasiga bog‘langan.",
+        role: "Yagona muhandis — API, Telegram bot va veb ilova (freelance)",
+        period: "2026-yil noyabr — hozir",
+        problem:
+          "Markaziy Osiyodagi shifokorlarda navbatchilik paytida ilmiy adabiyot qidirishga vaqt kam, oddiy chatbotlar esa manbasiz, ishonch bilan javob beradi. DOCTR.EXPERT o‘zbek yoki rus tilida tez va manbali javob berishi, milliy standart jahon standartidan farq qilsa buni ko‘rsatishi va bemorning shaxsini tashqi AI’ga hech qachon yubormasligi kerak edi.",
+        contributions: [
+          "Ochiq manbalar ustidagi javob pipeline’i — PubMed, Europe PMC, OpenFDA, Semantic Scholar, NCBI Bookshelf va Crossref — murakkablik bo‘yicha yo‘naltirish va admin paneldan o‘zgartiriladigan model zanjirlari bilan.",
+          "O‘n uchta deterministik klinik kalkulyator — natijalari javobga manbali dalil sifatida qo‘shiladi, izohlar shifokor tomonidan tasdiqlangan.",
+          "O‘zbekiston mintaqaviy standarti jahon javobi yonida manbali va versiyali band sifatida, Markaziy Osiyo uchun deterministik xavfsizlik tekshiruvlari va “tuzoq” holatlardan iborat baholash to‘plami.",
+          "Veb ilova: tarixli ish oqimlari va qo‘shimcha savollar, ssenariy formalari va uzilgandan keyin davom etadigan jonli javob oqimi; PWA sifatida o‘rnatiladi va end-to-end testlar bilan qoplangan.",
+          "A4 PDF hujjatlar — bemor uchun eslatmalar va klinik blankalar — WeasyPrint bilan yaratiladi va botda ham, vebda ham imzolangan havola orqali yuklanadi.",
+          "To‘rt til, jumladan o‘zbek kirill yozuvi — bot, veb, PDF va ssenariylarda; istalgan javobni bir bosishda tarjima qilish.",
+        ],
+        decisions: [
+          {
+            title: "Bemor ma’lumoti serverdan chiqmaydi",
+            body: "Lokal anonimayzer ism, telefon, manzil va boshqa identifikatorlarni til modeliga yetib borishidan oldin olib tashlaydi. Gemini’ga faqat tozalangan savol, manbalarga esa faqat anonim inglizcha so‘rov boradi.",
+          },
+          {
+            title: "Raqamlarni model emas, kod hisoblaydi",
+            body: "Klinik ballar deterministik kalkulyatorlarda hisoblanadi, javobdagi dozalar manbalarga solishtiriladi, manbasiz da’vo esa ko‘rsatilmaydi — olib tashlanadi.",
+          },
+          {
+            title: "Yomon internetga chidaydigan oqim",
+            body: "Javoblar event id’li server-sent events orqali keladi. Telefon uzilib qolsa, veb ilova qayta ulanib, javobni boshidan emas, oxirgi hodisadan davom ettiradi.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "contentor",
+    name: "Contentor AI",
+    year: "2026",
+    platform: "web",
+    brand: "#c6f432",
+    stack: [
+      "FastAPI",
+      "aiogram 3",
+      "arq",
+      "PostgreSQL",
+      "Redis",
+      "Next.js 16",
+      "TypeScript",
+      "TanStack Query",
+      "Veo",
+      "Gemini",
+      "Docker",
+    ],
+    links: [{ label: "contentor.wtf", href: "https://contentor.wtf" }],
+    cover: [contentorScreens[0]],
+    gallery: contentorScreens,
+    copy: {
+      en: {
+        tagline: "Send a selfie, get a finished video.",
+        summary:
+          "A Telegram bot, mini app and website that sell AI-generated videos — trend clips, talking avatars and 30-second ad series in Uzbek and Russian — for prepaid credits.",
+        role: "Sole engineer — backend, bot, website and admin (freelance)",
+        period: "Nov 2026",
+        problem:
+          "Small businesses and creators in Uzbekistan want short vertical videos but cannot write prompts or pay a studio. Contentor had to hide the AI behind a one-photo flow in Telegram, take local and international payments, and stay profitable on expensive video models.",
+        contributions: [
+          "Built the backend from scratch: FastAPI, an aiogram 3 bot, an arq worker and PostgreSQL with a credit ledger and a model gateway over Google’s video, image, music and language models.",
+          "Three products: 8-second trend videos from a selfie, talking videos in Uzbek or Russian, and a 3×10-second series for sales and promos — with original music only.",
+          "Payments: Telegram Stars inside the bot, Payme and Click on the website, referral and promo codes.",
+          "Telegram mini app with initData authentication: trend catalogue, trend page and profile.",
+          "Next.js 16 website and admin cabinet: trend editor with preview and music, customers, generations with refund and re-run, prices, bonuses and a dashboard.",
+          "Production deployment with Docker Compose behind the server’s nginx, monitoring, rate limits and off-server backups.",
+        ],
+        decisions: [
+          {
+            title: "A balance that is derived, never stored",
+            body: "Credits are the sum of an append-only ledger minus active holds. A generation places a hold, success turns it into a spend, and a failed or safety-blocked video is refunded automatically with an apology.",
+          },
+          {
+            title: "Idempotent payments",
+            body: "Every payment webhook is keyed by the provider’s transaction id, so a retried callback can never credit the same purchase twice.",
+          },
+          {
+            title: "Models behind a gateway",
+            body: "Which model renders which product is configuration, not code. Prices, packs, trends and routing change from the admin cabinet without a deploy.",
+          },
+        ],
+      },
+      uz: {
+        tagline: "Selfi yuboring — tayyor video oling.",
+        summary:
+          "AI yaratgan videolarni — trend kliplar, gapiradigan avatarlar va 30 soniyalik reklama seriyalarini o‘zbek va rus tilida — oldindan to‘langan kreditga sotadigan Telegram bot, mini app va sayt.",
+        role: "Yagona muhandis — backend, bot, sayt va admin (freelance)",
+        period: "2026-yil noyabr",
+        problem:
+          "O‘zbekistondagi kichik biznes va kontent yaratuvchilarga qisqa vertikal videolar kerak, lekin ular prompt yozolmaydi yoki studiyaga pul to‘lay olmaydi. Contentor AI’ni Telegram’dagi bitta rasmli oqim ortiga yashirishi, mahalliy va xalqaro to‘lovlarni qabul qilishi va qimmat video modellar bilan ham foydali bo‘lishi kerak edi.",
+        contributions: [
+          "Backend’ni noldan qurdim: FastAPI, aiogram 3 bot, arq worker va kredit daftari hamda Google’ning video, rasm, musiqa va til modellari ustidagi model gateway’li PostgreSQL.",
+          "Uchta mahsulot: selfidan 8 soniyalik trend video, o‘zbek yoki rus tilida gapiradigan video va sotuv hamda promo uchun 3×10 soniyalik seriya — faqat original musiqa bilan.",
+          "To‘lovlar: bot ichida Telegram Stars, saytda Payme va Click, referal va promokodlar.",
+          "initData autentifikatsiyali Telegram mini app: trendlar katalogi, trend sahifasi va profil.",
+          "Next.js 16 sayt va admin kabinet: preview va musiqali trend muharriri, mijozlar, qaytarish va qayta ishga tushirish imkoni bilan generatsiyalar, narxlar, bonuslar va dashboard.",
+          "Docker Compose bilan server nginx’i ortida production deploy, monitoring, so‘rov limitlari va serverdan tashqari backup.",
+        ],
+        decisions: [
+          {
+            title: "Balans saqlanmaydi — hisoblanadi",
+            body: "Kreditlar faqat qo‘shiladigan daftar yig‘indisidan faol band qilinganlar ayirmasi. Generatsiya kreditni band qiladi, muvaffaqiyat uni sarfga aylantiradi, xato yoki xavfsizlik bo‘yicha bloklangan video esa uzr xabari bilan avtomatik qaytariladi.",
+          },
+          {
+            title: "Idempotent to‘lovlar",
+            body: "Har bir to‘lov webhook’i provayderning tranzaksiya id’si bo‘yicha kalitlanadi — qayta kelgan callback bitta xaridni ikki marta hisoblay olmaydi.",
+          },
+          {
+            title: "Modellar gateway ortida",
+            body: "Qaysi mahsulotni qaysi model yaratishi — kod emas, sozlama. Narxlar, paketlar, trendlar va yo‘naltirish admin kabinetdan deploy’siz o‘zgaradi.",
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: "manzeel",
     name: "Manzeel",
     year: "2026",
@@ -567,6 +933,144 @@ export const projects: Project[] = [
           {
             title: "Review rad etishlarini ildizidan tuzatish",
             body: "Ruxsat izohlari ilova konfiguratsiyasida bir marta yoziladi, shuning uchun build’lar orasida farq qilmaydi; ishlatilmaydigan ruxsatlar izohlanmadi — olib tashlandi.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "sokin",
+    name: "Sokin",
+    year: "2026",
+    platform: "mobile",
+    brand: "#5f7f63",
+    stack: [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "Expo Router",
+      "Zustand",
+      "Reanimated",
+      "Screen Time API",
+      "RevenueCat",
+      "i18next",
+    ],
+    links: [{ label: "getsokin.app", href: "https://getsokin.app" }],
+    cover: [sokinScreens[0], sokinScreens[1], sokinScreens[2]],
+    gallery: sokinScreens,
+    copy: {
+      en: {
+        tagline: "Take back your focus — calmly, as a family.",
+        summary:
+          "A screen-time and digital-wellbeing app: an attention score, focus sessions, app limits, family streaks and an AI coach — on iOS and Android.",
+        role: "Contributor on the mobile app",
+        period: "Jul — Aug 2026",
+        problem:
+          "Most screen-time apps shame people with charts. Sokin had to read real usage on two very different platforms — iOS Screen Time and Android usage stats — turn it into a gentle daily picture, and get through App Store review with Apple’s strict Family Controls rules.",
+        contributions: [
+          "Android usage tracking and the iOS activity report, plus per-app limits on iOS.",
+          "In-app notification history and a round of iOS and Android UI and data fixes.",
+          "Aligned the client with the backend contract for auth, usage and family sync.",
+          "AI coach reliability: keyboard-aware input and unused camera, storage and audio permissions removed.",
+          "Documented the Family Controls entitlement as the cause of an App Store rejection, so the next submission avoids it.",
+        ],
+        decisions: [
+          {
+            title: "Keep the AI behind the server",
+            body: "We tried running the coach fully on the client to save a round-trip, then reverted: shipping a model key inside the app costs more than the latency it saves.",
+          },
+          {
+            title: "Ask only for what you use",
+            body: "Permissions the app did not need were removed instead of explained — fewer review questions and less to justify to users.",
+          },
+        ],
+      },
+      uz: {
+        tagline: "Diqqatingizni qaytarib oling — xotirjam, butun oila bilan.",
+        summary:
+          "Ekran vaqti va raqamli farovonlik ilovasi: diqqat balli, fokus sessiyalari, ilova limitlari, oilaviy streak’lar va AI coach — iOS va Android’da.",
+        role: "Mobil ilova bo‘yicha ishtirokchi",
+        period: "2026-yil iyul — avgust",
+        problem:
+          "Ko‘pchilik ekran vaqti ilovalari odamlarni grafiklar bilan uyaltiradi. Sokin ikki xil platformada — iOS Screen Time va Android foydalanish statistikasida — haqiqiy foydalanishni o‘qishi, uni yumshoq kunlik manzaraga aylantirishi va Apple’ning qat’iy Family Controls qoidalari bilan App Store tekshiruvidan o‘tishi kerak edi.",
+        contributions: [
+          "Android’da foydalanishni kuzatish va iOS faollik hisoboti, iOS’da har bir ilova uchun limitlar.",
+          "Ilova ichidagi bildirishnomalar tarixi va iOS hamda Android’dagi UI va ma’lumot xatolarini tuzatish.",
+          "Klientni auth, foydalanish va oilaviy sinxronlash bo‘yicha backend kontraktiga moslashtirish.",
+          "AI coach barqarorligi: klaviaturaga moslashadigan input, ishlatilmaydigan kamera, xotira va audio ruxsatlari olib tashlandi.",
+          "App Store rad etishining sababi — Family Controls entitlement’ini hujjatlashtirdim, keyingi topshirishda takrorlanmasligi uchun.",
+        ],
+        decisions: [
+          {
+            title: "AI server ortida qoladi",
+            body: "Bitta so‘rovni tejash uchun coach’ni to‘liq klientda ishlatib ko‘rdik, keyin qaytardik: model kalitini ilova ichida tarqatish tejalgan millisekundlardan qimmatroq.",
+          },
+          {
+            title: "Faqat kerakli ruxsatni so‘rash",
+            body: "Ilovaga kerak bo‘lmagan ruxsatlar izohlanmadi — olib tashlandi: review’da kamroq savol, foydalanuvchiga kamroq tushuntirish.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "tradebridge",
+    name: "TradeBridge",
+    year: "2026",
+    platform: "web",
+    brand: "#1d4ed8",
+    stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "shadcn/ui", "React Router", "Vercel"],
+    links: [],
+    cover: [tradebridgeScreens[0]],
+    gallery: tradebridgeScreens,
+    copy: {
+      en: {
+        tagline: "An institutional B2B trade platform for the Gulf.",
+        summary:
+          "A clickable product prototype for cross-border B2B trade: requests for quotation, offer comparison with AI deal scoring, negotiation inbox, deal room and a verified trade passport.",
+        role: "Sole author of the web prototype",
+        period: "Sep 2026",
+        problem:
+          "Cross-border buyers in the GCC still run procurement through email, PDFs and phone calls. Before building a backend, the founders needed a realistic product they could put in front of buyers and suppliers to test the flow from RFQ to delivery.",
+        contributions: [
+          "Built the full front end: buyer dashboard, liquidity hub, RFQs and RFQ creation, marketplace, offer comparison, inbox, deal room, trade passport and profile.",
+          "Deal room with a nine-milestone settlement pipeline — from RFQ to escrow, inspection and port delivery.",
+          "Offer comparison matrix with landed cost, lead time, Incoterms and an AI matching and scoring step.",
+          "Integrated shadcn/ui across the platform, tightened typography and layout, and deployed the SPA on Vercel.",
+        ],
+        decisions: [
+          {
+            title: "A prototype that feels real",
+            body: "Every screen runs on typed mock data with real-looking deals, so stakeholders click through the whole journey instead of reading a slide deck.",
+          },
+          {
+            title: "One shell, two personas",
+            body: "A persona switch flips the same app between buyer and supplier, so both sides of a deal are shown without building two products.",
+          },
+        ],
+      },
+      uz: {
+        tagline: "Fors ko‘rfazi uchun institutsional B2B savdo platformasi.",
+        summary:
+          "Transchegaraviy B2B savdo uchun bosiladigan mahsulot prototipi: narx so‘rovlari (RFQ), AI baholash bilan takliflarni solishtirish, muzokara inbox’i, deal room va tasdiqlangan trade passport.",
+        role: "Veb prototipning yagona muallifi",
+        period: "2026-yil sentyabr",
+        problem:
+          "Ko‘rfaz davlatlaridagi xaridorlar hamon xaridlarni email, PDF va telefon orqali olib boradi. Backend qurishdan oldin asoschilarga RFQ’dan yetkazib berishgacha bo‘lgan jarayonni xaridor va yetkazib beruvchilarda sinash uchun real ko‘rinadigan mahsulot kerak edi.",
+        contributions: [
+          "To‘liq frontend’ni qurdim: xaridor dashboard’i, liquidity hub, RFQ’lar va RFQ yaratish, marketpleys, takliflarni solishtirish, inbox, deal room, trade passport va profil.",
+          "To‘qqiz bosqichli bitim jarayoniga ega deal room — RFQ’dan escrow, tekshiruv va portga yetkazib berishgacha.",
+          "Yakuniy narx, yetkazish muddati, Incoterms va AI orqali moslash hamda baholash bosqichi bilan takliflar matritsasi.",
+          "Butun platformaga shadcn/ui’ni joriy qildim, tipografiya va layout’ni tartibga soldim va SPA’ni Vercel’ga deploy qildim.",
+        ],
+        decisions: [
+          {
+            title: "Haqiqiydek prototip",
+            body: "Har bir ekran real ko‘rinishdagi bitimlar bilan tiplangan mock ma’lumotlarda ishlaydi — manfaatdor tomonlar slaydlarni o‘qimaydi, butun yo‘lni o‘zlari bosib ko‘radi.",
+          },
+          {
+            title: "Bitta qobiq, ikki rol",
+            body: "Persona almashtirgich bitta ilovani xaridor va yetkazib beruvchi o‘rtasida almashtiradi — ikki mahsulot qurmasdan bitimning ikkala tomoni ko‘rsatiladi.",
           },
         ],
       },

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Jahongir Xannazarov — Frontend & Mobile Engineer",
-    "description": "Frontend and mobile engineer at Steppe Venture Builders in Tashkent. I build web and mobile products with Next.js, React, TypeScript and Expo."
+    "description": "Frontend and mobile engineer in Tashkent. I build web apps, mobile apps and AI products with Next.js, React, TypeScript and Expo."
   },
   "nav": {
     "work": "Work",
@@ -31,7 +31,7 @@
     "titleBefore": "Products in",
     "titleAccent": "production",
     "titleAfter": "",
-    "intro": "Five products I helped build at Steppe Venture Builders — web apps, admin panels and mobile apps used by real customers.",
+    "intro": "Ten products I helped build at Steppe Venture Builders and as a freelancer — web apps, admin panels, mobile apps and AI tools used by real customers.",
     "readCase": "Read case study",
     "platform": {
       "web": "Web",
@@ -45,8 +45,8 @@
     "titleAccent": "designer’s",
     "titleAfter": "eye",
     "paragraphs": [
-      "I’m Jahongir — a frontend and mobile engineer at Steppe Venture Builders in Tashkent. I graduated in Software Engineering from Tashkent State Technical University in 2025.",
-      "Since March 2026 I’ve shipped across five venture products: AI-scored IELTS exams, live Arabic classrooms, a business-intelligence copilot, a travel marketplace and a school for young founders. I work end to end — Next.js and React on the web, Expo on mobile, and enough Django and FastAPI to wire it all together.",
+      "I’m Jahongir — a frontend and mobile engineer in Tashkent, working at Steppe Venture Builders and ShahNur Software. I graduated in Software Engineering from Tashkent State Transport University in 2025.",
+      "Since March 2026 I’ve shipped across ten products: an AI medical scribe with a medication app for families, AI-scored IELTS exams, live Arabic classrooms, a business-intelligence copilot, an evidence-based assistant for doctors, an AI video generator, a travel marketplace and more. I work end to end — Next.js and React on the web, Expo on mobile, and Django, FastAPI and Telegram bots on the backend.",
       "Before code, I worked as a designer. It still shows: I care about the details people feel but rarely notice — honest data, fast screens and interfaces that stay out of the way."
     ],
     "portraitAlt": "Portrait of Jahongir Xannazarov",
@@ -67,10 +67,28 @@
     "titleAfter": "",
     "items": [
       {
+        "period": "Nov 2026 — Present",
+        "role": "Freelance Full-stack Engineer",
+        "org": "Independent",
+        "body": "Sole engineer on DOCTR.EXPERT, an evidence-based assistant for doctors, and Contentor AI, a Telegram bot that sells AI-generated videos — FastAPI, aiogram, PostgreSQL, Next.js and Google’s Gemini and Veo models."
+      },
+      {
         "period": "Mar 2026 — Present",
         "role": "Frontend & Mobile Engineer",
         "org": "Steppe Venture Builders",
-        "body": "Building web apps, admin panels and mobile apps for the studio’s ventures — IELTSNeon, Maryam, Bridge AI, Manzeel and Bunyod. Next.js, React and Expo, with backend work in Django and FastAPI."
+        "body": "Building web apps, admin panels and mobile apps for the studio’s ventures — Doctr, IELTSNeon, Maryam, Bridge AI, Manzeel, Bunyod and Sokin. Next.js, React and Expo, with backend work in Django and FastAPI, through to App Store and Google Play release."
+      },
+      {
+        "period": "2025 — Present",
+        "role": "Frontend Developer & AI Integrator",
+        "org": "ShahNur Software",
+        "body": "Frontend development and AI integrations for the company’s products. Joined as a frontend intern in the summer of 2025 and stayed on."
+      },
+      {
+        "period": "2023 — 2024",
+        "role": "Intern",
+        "org": "Uzbekistan Railways JSC",
+        "body": "Two summer internships: the Information Software Development and Implementation Group (2023) and the Systems, Databases and Applications Management department of the Information Computing Center (2024)."
       },
       {
         "period": "2023 — 2024",
@@ -81,7 +99,7 @@
       {
         "period": "2021 — 2025",
         "role": "B.Sc. Software Engineering",
-        "org": "Tashkent State Technical University",
+        "org": "Tashkent State Transport University",
         "body": "Algorithms, databases and web engineering."
       }
     ]

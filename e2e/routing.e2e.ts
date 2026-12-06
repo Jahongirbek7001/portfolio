@@ -42,7 +42,7 @@ for (const locale of locales) {
       await expect(page.getByRole("heading", { level: 1 })).toContainText("Jahongir");
     });
 
-    test("lists all five projects linking to their case studies", async ({ page }) => {
+    test("lists every project linking to its case study", async ({ page }) => {
       await page.goto(`/${locale}`);
       const work = page.locator("#work");
 
@@ -84,10 +84,10 @@ for (const locale of locales) {
 }
 
 test("following Next project navigates to the next case study", async ({ page }) => {
-  await page.goto("/en/work/bunyod");
+  await page.goto("/en/work/tradebridge");
 
   await page.getByRole("link", { name: /Next project/ }).click();
 
-  await expect(page).toHaveURL(/\/en\/work\/maryam$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Maryam");
+  await expect(page).toHaveURL(/\/en\/work\/doctr$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Doctr");
 });

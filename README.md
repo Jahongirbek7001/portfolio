@@ -1,70 +1,59 @@
-# Getting Started with Create React App
+# Jahongir Xannazarov — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal site of Jahongir Xannazarov, Frontend & Mobile Engineer at Steppe Venture Builders (Tashkent).
+English and Uzbek, dark-first, with case studies of five production products.
 
-## Available Scripts
+## Stack
 
-In the project directory, you can run:
+- **Next.js 16.4** (App Router, Cache Components, Partial Prefetching, Turbopack) · **React 19.3** · TypeScript strict
+- **Tailwind CSS v4** with OKLCH design tokens · **shadcn/ui** (Base UI) · **Motion** (`LazyMotion`)
+- i18n via `next/root-params` + JSON dictionaries · `next-themes` · Vercel Analytics
+- Vitest (unit) · Playwright (e2e + axe accessibility)
 
-### `npm start`
+## Getting started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm run dev          # http://localhost:3000 → redirects to /en or /uz
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Script              | What it does                                         |
+| ------------------- | ---------------------------------------------------- |
+| `npm run build`     | Production build                                     |
+| `npm start`         | Serve the production build                           |
+| `npm run typecheck` | Generate route types and run `tsc`                   |
+| `npm run lint`      | ESLint                                               |
+| `npm test`          | Vitest unit tests                                    |
+| `npm run test:e2e`  | Playwright against `BASE_URL` (start the app first)  |
+| `npm run format`    | Prettier with Tailwind class sorting                 |
 
-### `npm test`
+## Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/
+  app/
+    [locale]/              Root layout, home, case studies (/work/[slug]), OG image, 404
+    global-not-found.tsx   404 for URLs outside any locale
+    sitemap.ts robots.ts icon.tsx
+  components/
+    home/                  Hero, About, Experience, Contact
+    device-stage.tsx       Browser / phone / duo frames for project screens
+    command-menu.tsx       ⌘K / Ctrl K palette
+    ui/                    shadcn/ui primitives
+  content/
+    projects.ts            Case-study content (EN + UZ) and image references
+    profile.ts             Contact details and skills
+  i18n/                    Locales, dictionaries, Accept-Language negotiation
+  proxy.ts                 Redirects unprefixed paths to a locale
+public/work/<slug>/        Optimised WebP screenshots
+```
 
-### `npm run build`
+## Editing content
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Text** — UI strings live in `src/i18n/dictionaries/{en,uz}.json`; both files must keep the same shape (enforced by a test).
+- **Projects** — add or edit entries in `src/content/projects.ts`. Put screenshots in `public/work/<slug>/`; the content test fails if a referenced image is missing.
+- **CV** — replace `public/resume.pdf`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Deployment
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Deploy to Vercel. Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain.com`) so canonical URLs, the sitemap and OG images use the right origin.

@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "Jahongir Xannazarov — Frontend va Mobile muhandis",
+    "description": "Toshkentdagi frontend va mobil muhandis. Next.js, React, TypeScript va Expo bilan veb, mobil va AI mahsulotlar yarataman."
+  },
+  "nav": {
+    "work": "Loyihalar",
+    "about": "Haqimda",
+    "experience": "Tajriba",
+    "contact": "Aloqa",
+    "home": "Bosh sahifa",
+    "search": "Qidiruv",
+    "openMenu": "Buyruqlar menyusini ochish",
+    "theme": "Mavzuni almashtirish",
+    "language": "English",
+    "languageShort": "EN",
+    "skip": "Asosiy qismga o‘tish"
+  },
+  "hero": {
+    "kicker": "Frontend va Mobile muhandis — Toshkent",
+    "taglineBefore": "Vebda ham, cho‘ntagingizda ham — tez va sokin interfeyslarni",
+    "taglineAccent": "yarataman",
+    "taglineAfter": "va ishga tushiraman.",
+    "status": "Yangi loyihalarga ochiqman",
+    "localTime": "Toshkent",
+    "viewWork": "Loyihalarni ko‘rish",
+    "getInTouch": "Bog‘lanish"
+  },
+  "work": {
+    "kicker": "Tanlangan ishlar",
+    "titleBefore": "Ishlab turgan",
+    "titleAccent": "mahsulotlar",
+    "titleAfter": "",
+    "intro": "Steppe Venture Builders’da va freelance sifatida qurishda qatnashgan o‘nta mahsulot — haqiqiy mijozlar foydalanadigan veb ilovalar, admin panellar, mobil ilovalar va AI vositalar.",
+    "readCase": "Batafsil o‘qish",
+    "platform": {
+      "web": "Veb",
+      "mobile": "iOS va Android",
+      "web-mobile": "Veb + Mobil"
+    }
+  },
+  "about": {
+    "kicker": "Men haqimda",
+    "titleBefore": "Dizayner",
+    "titleAccent": "nigohli",
+    "titleAfter": "muhandis",
+    "paragraphs": [
+      "Men Jahongir — Toshkentdagi frontend va mobil muhandisman, Steppe Venture Builders va ShahNur Software’da ishlayman. 2025-yilda Toshkent davlat transport universitetini Dasturiy injiniring yo‘nalishi bo‘yicha tamomlaganman.",
+      "2026-yil martidan beri o‘nta mahsulot ustida ishladim: shifokorlar uchun AI yozuvchi va oilalar uchun dori ilovasi, AI baholaydigan IELTS imtihonlari, jonli arab tili darslari, biznes-analitika uchun AI kopilot, shifokorlar uchun dalillarga asoslangan yordamchi, AI video generator, sayohat marketpleysi va boshqalar. Boshidan oxirigacha ishlayman — vebda Next.js va React, mobilda Expo, backend’da Django, FastAPI va Telegram botlar.",
+      "Koddan oldin dizayner bo‘lib ishlaganman va bu hozir ham seziladi: odamlar his qiladigan, lekin kamdan-kam payqaydigan detallar men uchun muhim — halol ma’lumot, tez ekranlar va xalaqit bermaydigan interfeys."
+    ],
+    "portraitAlt": "Jahongir Xannazarov portreti",
+    "skillsTitle": "Asboblar",
+    "skillGroups": {
+      "web": "Veb",
+      "mobile": "Mobil",
+      "backend": "Backend va AI",
+      "tooling": "Vositalar"
+    },
+    "languagesTitle": "Tillar",
+    "languages": ["O‘zbek — ona tili", "Ingliz — B2"]
+  },
+  "experience": {
+    "kicker": "Tajriba",
+    "titleBefore": "Qayerda",
+    "titleAccent": "ishlaganman",
+    "titleAfter": "",
+    "items": [
+      {
+        "period": "2026-yil noyabr — hozir",
+        "role": "Freelance Full-stack muhandis",
+        "org": "Mustaqil",
+        "body": "Shifokorlar uchun dalillarga asoslangan yordamchi DOCTR.EXPERT va AI videolar sotadigan Telegram bot Contentor AI’ning yagona muhandisi — FastAPI, aiogram, PostgreSQL, Next.js va Google’ning Gemini hamda Veo modellari."
+      },
+      {
+        "period": "2026-yil mart — hozir",
+        "role": "Frontend va Mobile muhandis",
+        "org": "Steppe Venture Builders",
+        "body": "Studiyaning venchur loyihalari — Doctr, IELTSNeon, Maryam, Bridge AI, Manzeel, Bunyod va Sokin uchun veb ilovalar, admin panellar va mobil ilovalar yarataman. Next.js, React va Expo, backend tomonda Django va FastAPI — App Store va Google Play’ga chiqarishgacha."
+      },
+      {
+        "period": "2025 — hozir",
+        "role": "Frontend dasturchi va AI integrator",
+        "org": "ShahNur Software",
+        "body": "Kompaniya mahsulotlari uchun frontend ishlab chiqish va AI integratsiyalari. 2025-yil yozida frontend amaliyotchi sifatida kelib, ishda qoldim."
+      },
+      {
+        "period": "2023 — 2024",
+        "role": "Amaliyotchi",
+        "org": "“O‘zbekiston temir yo‘llari” AJ",
+        "body": "Ikki yozgi amaliyot: Axborot dasturiy ta’minotini ishlab chiqish va joriy etish guruhi (2023) hamda Axborot-hisoblash markazining Tizimlar, ma’lumotlar bazalari va ilovalarni boshqarish bo‘limi (2024)."
+      },
+      {
+        "period": "2023 — 2024",
+        "role": "Dizayner",
+        "org": "Vinetki.uz",
+        "body": "Raqamli vizitka platformasi uchun UI/UX: foydalanuvchi oqimlari, komponentlar va vizual tizim."
+      },
+      {
+        "period": "2021 — 2025",
+        "role": "Bakalavr, Dasturiy injiniring",
+        "org": "Toshkent davlat transport universiteti",
+        "body": "Algoritmlar, ma’lumotlar bazalari va veb muhandisligi."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Aloqa",
+    "titleBefore": "Keling, birga",
+    "titleAccent": "nimadir",
+    "titleAfter": "quramiz.",
+    "body": "Mahsulot, vakansiya yoki g‘oyangiz bormi? Odatda bir kun ichida javob beraman.",
+    "copyEmail": "Emailni nusxalash",
+    "copied": "Email nusxalandi",
+    "copyFailed": "Nusxalab bo‘lmadi — manzil: xannazarovjahongir@gmail.com",
+    "downloadCv": "CV yuklab olish"
+  },
+  "caseStudy": {
+    "back": "Barcha loyihalar",
+    "role": "Rol",
+    "period": "Davr",
+    "platform": "Platforma",
+    "stack": "Texnologiyalar",
+    "links": "Havolalar",
+    "noPublicLink": "Yopiq beta — so‘rov bo‘yicha ko‘rsatiladi",
+    "problem": "Muammo",
+    "contributions": "Men nima qildim",
+    "decisions": "Asosiy qarorlar",
+    "gallery": "Ekranlar",
+    "next": "Keyingi loyiha"
+  },
+  "command": {
+    "placeholder": "Buyruq yozing yoki qidiring…",
+    "empty": "Hech narsa topilmadi.",
+    "navigation": "Navigatsiya",
+    "projects": "Loyihalar",
+    "actions": "Amallar",
+    "copyEmail": "Emailni nusxalash",
+    "downloadCv": "CV yuklab olish",
+    "toggleTheme": "Mavzuni almashtirish",
+    "switchLanguage": "Switch to English"
+  },
+  "footer": {
+    "built": "Next.js, Tailwind CSS va Motion bilan qurilgan",
+    "pressHint": "Navigatsiya uchun",
+    "toOpen": "ni bosing",
+    "backToTop": "Yuqoriga"
+  },
+  "notFound": {
+    "title": "Bu sahifa boshqa yo‘ldan ketib qoldi.",
+    "body": "Havola buzilgan yoki sahifa ko‘chirilgan bo‘lishi mumkin.",
+    "back": "Bosh sahifaga"
+  }
+}

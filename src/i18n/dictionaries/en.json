@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "Jahongir Xannazarov — Frontend & Mobile Engineer",
+    "description": "Frontend and mobile engineer in Tashkent. I build web apps, mobile apps and AI products with Next.js, React, TypeScript and Expo."
+  },
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "experience": "Experience",
+    "contact": "Contact",
+    "home": "Home",
+    "search": "Search",
+    "openMenu": "Open command menu",
+    "theme": "Toggle theme",
+    "language": "O‘zbekcha",
+    "languageShort": "UZ",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "kicker": "Frontend & Mobile Engineer — Tashkent",
+    "taglineBefore": "I build calm, fast interfaces that",
+    "taglineAccent": "ship",
+    "taglineAfter": "— on the web and in your pocket.",
+    "status": "Available for new projects",
+    "localTime": "Tashkent",
+    "viewWork": "View work",
+    "getInTouch": "Get in touch"
+  },
+  "work": {
+    "kicker": "Selected work",
+    "titleBefore": "Products in",
+    "titleAccent": "production",
+    "titleAfter": "",
+    "intro": "Ten products I helped build at Steppe Venture Builders and as a freelancer — web apps, admin panels, mobile apps and AI tools used by real customers.",
+    "readCase": "Read case study",
+    "platform": {
+      "web": "Web",
+      "mobile": "iOS & Android",
+      "web-mobile": "Web + Mobile"
+    }
+  },
+  "about": {
+    "kicker": "About",
+    "titleBefore": "Engineer with a",
+    "titleAccent": "designer’s",
+    "titleAfter": "eye",
+    "paragraphs": [
+      "I’m Jahongir — a frontend and mobile engineer in Tashkent, working at Steppe Venture Builders and ShahNur Software. I graduated in Software Engineering from Tashkent State Transport University in 2025.",
+      "Since March 2026 I’ve shipped across ten products: an AI medical scribe with a medication app for families, AI-scored IELTS exams, live Arabic classrooms, a business-intelligence copilot, an evidence-based assistant for doctors, an AI video generator, a travel marketplace and more. I work end to end — Next.js and React on the web, Expo on mobile, and Django, FastAPI and Telegram bots on the backend.",
+      "Before code, I worked as a designer. It still shows: I care about the details people feel but rarely notice — honest data, fast screens and interfaces that stay out of the way."
+    ],
+    "portraitAlt": "Portrait of Jahongir Xannazarov",
+    "skillsTitle": "Toolkit",
+    "skillGroups": {
+      "web": "Web",
+      "mobile": "Mobile",
+      "backend": "Backend & AI",
+      "tooling": "Tooling"
+    },
+    "languagesTitle": "Languages",
+    "languages": ["Uzbek — native", "English — B2"]
+  },
+  "experience": {
+    "kicker": "Experience",
+    "titleBefore": "Where I’ve",
+    "titleAccent": "worked",
+    "titleAfter": "",
+    "items": [
+      {
+        "period": "Nov 2026 — Present",
+        "role": "Freelance Full-stack Engineer",
+        "org": "Independent",
+        "body": "Sole engineer on DOCTR.EXPERT, an evidence-based assistant for doctors, and Contentor AI, a Telegram bot that sells AI-generated videos — FastAPI, aiogram, PostgreSQL, Next.js and Google’s Gemini and Veo models."
+      },
+      {
+        "period": "Mar 2026 — Present",
+        "role": "Frontend & Mobile Engineer",
+        "org": "Steppe Venture Builders",
+        "body": "Building web apps, admin panels and mobile apps for the studio’s ventures — Doctr, IELTSNeon, Maryam, Bridge AI, Manzeel, Bunyod and Sokin. Next.js, React and Expo, with backend work in Django and FastAPI, through to App Store and Google Play release."
+      },
+      {
+        "period": "2025 — Present",
+        "role": "Frontend Developer & AI Integrator",
+        "org": "ShahNur Software",
+        "body": "Frontend development and AI integrations for the company’s products. Joined as a frontend intern in the summer of 2025 and stayed on."
+      },
+      {
+        "period": "2023 — 2024",
+        "role": "Intern",
+        "org": "Uzbekistan Railways JSC",
+        "body": "Two summer internships: the Information Software Development and Implementation Group (2023) and the Systems, Databases and Applications Management department of the Information Computing Center (2024)."
+      },
+      {
+        "period": "2023 — 2024",
+        "role": "Designer",
+        "org": "Vinetki.uz",
+        "body": "UI/UX for a digital business-card platform: user flows, components and the visual system."
+      },
+      {
+        "period": "2021 — 2025",
+        "role": "B.Sc. Software Engineering",
+        "org": "Tashkent State Transport University",
+        "body": "Algorithms, databases and web engineering."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "titleBefore": "Let’s build",
+    "titleAccent": "something",
+    "titleAfter": "together.",
+    "body": "Have a product, a role or an idea? I usually reply within a day.",
+    "copyEmail": "Copy email",
+    "copied": "Email copied to clipboard",
+    "copyFailed": "Couldn’t copy — the address is xannazarovjahongir@gmail.com",
+    "downloadCv": "Download CV"
+  },
+  "caseStudy": {
+    "back": "All work",
+    "role": "Role",
+    "period": "Period",
+    "platform": "Platform",
+    "stack": "Stack",
+    "links": "Links",
+    "noPublicLink": "Private beta — available on request",
+    "problem": "The challenge",
+    "contributions": "What I built",
+    "decisions": "Key decisions",
+    "gallery": "Screens",
+    "next": "Next project"
+  },
+  "command": {
+    "placeholder": "Type a command or search…",
+    "empty": "No results.",
+    "navigation": "Navigation",
+    "projects": "Projects",
+    "actions": "Actions",
+    "copyEmail": "Copy email",
+    "downloadCv": "Download CV",
+    "toggleTheme": "Toggle theme",
+    "switchLanguage": "Switch to O‘zbekcha"
+  },
+  "footer": {
+    "built": "Built with Next.js, Tailwind CSS and Motion",
+    "pressHint": "Press",
+    "toOpen": "to navigate",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "title": "This page took a different route.",
+    "body": "The link may be broken, or the page may have moved.",
+    "back": "Back home"
+  }
+}

@@ -55,7 +55,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
             {dict.work.platform[project.platform]} · {project.year}
           </p>
         </FadeUp>
-        <h1 className="text-display mt-5">
+        <h1 className={hasLongWord(project.name) ? "text-display-long mt-5" : "text-display mt-5"}>
           <LineReveal lines={[project.name]} startMs={80} />
         </h1>
         <FadeUp delayMs={240}>
@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
 
       <FactStrip project={project} locale={locale} labels={labels} platform={dict.work.platform[project.platform]} />
 
-      <div className="container-page grid gap-20 py-24 md:grid-cols-12 md:py-32">
+      <div className="container-page grid gap-y-20 py-24 md:grid-cols-12 md:py-32">
         <Section title={labels.problem}>
           <p className="text-foreground/90 text-xl leading-relaxed">{copy.problem}</p>
         </Section>
@@ -102,6 +102,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
       <NextProject project={next} locale={locale} label={labels.next} />
     </article>
   );
+}
+
+/** Names with a long unbreakable word (e.g. "DOCTR.EXPERT") overflow the display sizes, so they get a smaller scale. */
+function hasLongWord(name: string): boolean {
+  return name.split(" ").some((word) => word.length > 11);
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -243,7 +248,11 @@ function NextProject({ project, locale, label }: { project: Project; locale: Loc
       <div className="container-page flex items-end justify-between gap-6 py-16 md:py-24">
         <div>
           <p className="text-kicker text-muted-foreground">{label}</p>
-          <p className="text-display-sm group-hover:text-primary mt-4 transition-colors">{project.name}</p>
+          <p
+            className={`${hasLongWord(project.name) ? "text-display-sm-long" : "text-display-sm"} group-hover:text-primary mt-4 transition-colors`}
+          >
+            {project.name}
+          </p>
           <p className="text-muted-foreground mt-3">{project.copy[locale].tagline}</p>
         </div>
         <ArrowRight className="text-muted-foreground ease-out-expo group-hover:text-primary mb-4 size-10 shrink-0 transition-transform duration-500 group-hover:translate-x-2" />

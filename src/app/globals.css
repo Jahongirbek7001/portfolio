@@ -103,6 +103,20 @@
   line-height: 0.88;
 }
 
+@utility text-display-long {
+  font-size: clamp(2.5rem, 10.5vw, 8.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+}
+
+@utility text-display-sm-long {
+  font-size: clamp(2rem, 7vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
 @utility text-display-sm {
   font-size: clamp(3rem, 9vw, 8rem);
   font-weight: 600;
